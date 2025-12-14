@@ -1,0 +1,61 @@
+# ============================================
+# CORE - FastAPI y Servidor
+# ============================================
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# ============================================
+# SUPABASE - Base de Datos y Auth
+# ============================================
+# Usar versión más reciente de supabase que resuelve conflictos
+supabase==2.7.4
+
+# NO especificar sub-dependencias de supabase manualmente
+# supabase 2.7.4 ya trae las versiones correctas de:
+# - postgrest
+# - realtime  
+# - gotrue
+# - storage3
+# - supafunc
+
+# Dependencias explícitas necesarias
+websockets>=13.0  # ACTUALIZADO: versión 13+ tiene asyncio
+httpx>=0.27.0     # ACTUALIZADO: compatible con FastAPI 0.109 y Supabase 2.7+
+
+# ============================================
+# VALIDACIÓN Y CONFIGURACIÓN
+# ============================================
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+email-validator==2.1.0  # Requerido para EmailStr de pydantic
+
+# ============================================
+# SEGURIDAD (Mantenidas para compatibilidad)
+# ============================================
+# Nota: Supabase maneja auth, pero las mantenemos por si acaso
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.1.2
+cryptography==41.0.7  # Dependencia de python-jose
+
+# ============================================
+# SCHEDULER - Recordatorios
+# ============================================
+apscheduler==3.10.4
+pytz==2024.1
+
+# ============================================
+# TESTING
+# ============================================
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# ============================================
+# DESARROLLO (opcional - comentar en producción)
+# ============================================
+# black==23.12.1
+# flake8==7.0.0
+# mypy==1.8.0

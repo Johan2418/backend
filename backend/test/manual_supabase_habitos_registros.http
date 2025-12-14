@@ -1,0 +1,74 @@
+### Obtener tokens (login)
+POST http://localhost:8000/auth/login
+Content-Type: application/json
+
+{
+  "email": "TU_EMAIL",
+  "contrasenia": "TU_PASSWORD"
+}
+
+### Copia el access_token del response y reemplaza en las siguientes peticiones
+
+### Crear hábito
+POST http://localhost:8000/habitos/
+Content-Type: application/json
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "nombre": "Leer",
+  "descripcion": "Leer 20 minutos",
+  "frecuencia": "diario",
+  "objetivo_dias": 30,
+  "color": "#10B981",
+  "icono": "📚"
+}
+
+### Listar hábitos
+GET http://localhost:8000/habitos/
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Activar / Desactivar hábito (usar id del hábito creado)
+PATCH http://localhost:8000/habitos/1/desactivar
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+PATCH http://localhost:8000/habitos/1/activar
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Crear registro diario (marcar completado)
+POST http://localhost:8000/registros-diarios/
+Content-Type: application/json
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "habito_id": 1,
+  "completado": true,
+  "notas": "Primer día cumplido"
+}
+
+### Listar registros diarios
+GET http://localhost:8000/registros-diarios/
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Registros por hábito
+GET http://localhost:8000/registros-diarios/habito/1
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Marcar no completado (usar id del registro)
+PATCH http://localhost:8000/registros-diarios/1/desmarcar
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Marcar completado nuevamente
+PATCH http://localhost:8000/registros-diarios/1/completar
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Calendario del hábito (mes actual)
+GET http://localhost:8000/registros-diarios/habitos/1/calendario?year=2025&month=11
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Eliminar registro diario
+DELETE http://localhost:8000/registros-diarios/1
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Eliminar hábito
+DELETE http://localhost:8000/habitos/1
+Authorization: Bearer {{ACCESS_TOKEN}}
